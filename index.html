@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An educational game about inequality. Two people. One border. One destination.">
+  <title>The Border Draw</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <section id="screen-title" class="screen active">
+      <p class="eyebrow">An educational game about inequality</p>
+      <h1>The Border Draw</h1>
+      <p class="lede">Two people. One border. One destination.</p>
+      <p class="lede">You will be both of them.</p>
+      <button id="start-btn" class="btn">Draw the coin</button>
+    </section>
+
+    <section id="screen-hasina" class="screen">
+      <div class="draw-badge draw-s">S</div>
+      <p class="eyebrow">Draw one — Hasina</p>
+      <div id="hasina-log" class="log"></div>
+      <button id="to-felani-btn" class="btn">Continue</button>
+    </section>
+
+    <section id="screen-felani" class="screen">
+      <div class="draw-badge draw-f">F</div>
+      <p class="eyebrow">Draw two — Felani</p>
+      <div id="felani-log" class="log"></div>
+      <div id="felani-choices" class="choices"></div>
+    </section>
+
+    <section id="screen-end" class="screen">
+      <p class="eyebrow">The reveal</p>
+      <div id="end-log" class="log"></div>
+      <button id="restart-btn" class="btn">Draw again</button>
+    </section>
+
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
