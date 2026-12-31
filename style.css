@@ -1,0 +1,152 @@
+:root {
+  --bg: #0d0d0f;
+  --fg: #e8e6e1;
+  --muted: #8a8780;
+  --s: #7fae8a;
+  --f: #c25b4e;
+  --line: #1c1c20;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100%;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+h1 {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.lede {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--fg);
+  margin: 0 0 0.5rem;
+}
+
+.log { margin: 1.5rem 0 2.5rem; }
+
+.line {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.line.prompt {
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 2rem;
+}
+
+.line.reply { color: var(--fg); }
+
+.line.stat {
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  border-left: 2px solid var(--line);
+  padding-left: 1rem;
+  margin: 2rem 0;
+}
+
+.line.closing { color: var(--muted); font-style: italic; }
+
+.btn {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--muted);
+  padding: 0.9rem 1.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.choice {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 1.05rem;
+  text-align: left;
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.choice:hover { border-color: var(--muted); background: #141417; }
+
+.draw-badge {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid currentColor;
+}
+
+.draw-s { color: var(--s); }
+.draw-f { color: var(--f); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+  #app { padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; }
+  .line, .lede { font-size: 1.05rem; }
+}
